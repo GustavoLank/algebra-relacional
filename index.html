@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Álgebra Relacional</title>
+    <link rel="stylesheet" href="/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <script>!function(){let e=localStorage.getItem("theme");"dark"===e||"light"===e||(e=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),document.documentElement.dataset.theme=e;let l=localStorage.getItem("leftPanelWidth")??300,r=localStorage.getItem("rightPanelWidth")??450;document.documentElement.style.cssText += `--main-width:${window.innerWidth-l-r}px;--main-height:${window.innerHeight-32}px;--panel-left-width:${l}px;--panel-right-width:${r}px;--panel-bottom-height:${localStorage.getItem("bottomPanelHeight")??250}px`}()</script>
+  </head>
+  <body>
+    <div id="app">
+      <menu id="toolbar">
+        <button id="load-table">
+          <ion-icon name="document-outline"></ion-icon>
+          Carregar
+        </button>
+        <button id="load-table">
+          <ion-icon name="download-outline"></ion-icon>
+          Salvar
+        </button>
+
+        <div style="flex:1"></div>
+
+        <button id="theme-switch" class="icon-button">
+          <ion-icon name=""></ion-icon>
+        </button>
+      </menu>
+
+      <main id="main" style="grid-template-columns: auto var(--panel-right-width); height: 100%;">
+        <div id="workspace">
+          <svg id="viewport" xmlns="http://www.w3.org/2000/svg" version="1.1" width="450px" height="256px">
+            <g id="camera"></g>
+          </svg>
+
+          <div id="toolbox-wrapper" style="width: var(--panel-left-width); height: var(--main-height)">
+            <svg id="toolbox" xmlns="http://www.w3.org/2000/svg" version="1.1">
+              <rect id="toolbox-rect" x="0" y="0" width="100%" height="100%" fill="var(--panel-color)"></rect>
+            </svg>
+          </div>
+
+          <svg id="dragspace" xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <g></g>
+          </svg>
+
+          <div id="workspace-ui"></div>
+        </div>
+        
+        <div id="results" class="panel">
+          <span id="results-row-count"></span>
+          <div id="results-virtual-table"></div>
+        </div>
+        
+        <div id="results-info-container" style="width: var(--main-width); height: var(--panel-bottom-height); left: var(--panel-left-width);">
+          <div id="results-info"></div>
+          <div id="resizer-center" class="resizer horizontal"></div>
+        </div>
+        
+        <div id="resizer-left" class="resizer vertical"></div>
+        <div id="resizer-right" class="resizer vertical"></div>
+        
+        <div id="zoom-info" style="left: var(--panel-left-width); bottom: var(--panel-bottom-height)">Zoom: 100%</div>
+      </main>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="/src/index.js"></script>
+  </body>
+</html>
